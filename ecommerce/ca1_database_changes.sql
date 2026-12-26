@@ -54,3 +54,30 @@ ADD CONSTRAINT fk_parent_comment
 FOREIGN KEY (parent_comment_id)
 REFERENCES comments(comment_id)
 ON DELETE CASCADE;
+
+--CREATE STORED PROCEDURES
+CREATE OR REPLACE PROCEDURE create_review(
+    r_member_id INTEGER NOT NULL,
+    r_product_id INTEGER NOT NULL,
+    r_rating INTEGER NOT NULL,
+    r_review_text TEXT ,
+)
+AS $$
+BEGIN
+	INSERT INTO reviews(member_id,product_id,rating,review_text)
+	VALUES (r_member_id,r_product_id,r_rating,r_review_text)
+END;
+$$
+LANGUAGE PLPGSQL;
+
+CREATE OR REPLACE PROCEDURE update_review()
+
+CREATE OR REPLACE PROCEDURE delete_review()
+
+CREATE OR REPLACE PROCEDURE get_reviews()
+
+CREATE OR REPLACE PROCEDURE create_comment()
+
+CREATE OR REPLACE PROCEDURE get_comments()
+
+CREATE OR REPLACE PROCEDURE delete_comments()

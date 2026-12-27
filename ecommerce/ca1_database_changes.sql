@@ -57,27 +57,60 @@ ON DELETE CASCADE;
 
 --CREATE STORED PROCEDURES
 CREATE OR REPLACE PROCEDURE create_review(
-    r_member_id INTEGER NOT NULL,
-    r_product_id INTEGER NOT NULL,
-    r_rating INTEGER NOT NULL,
-    r_review_text TEXT ,
+    r_member_id INTEGER,
+    r_product_id INTEGER,
+    r_rating INTEGER,
+    r_review_text TEXT DEFAULT NULL
 )
+LANGUAGE PLPGSQL
 AS $$
 BEGIN
 	INSERT INTO reviews(member_id,product_id,rating,review_text)
-	VALUES (r_member_id,r_product_id,r_rating,r_review_text)
+	VALUES (r_member_id,r_product_id,r_rating,r_review_text);
 END;
-$$
-LANGUAGE PLPGSQL;
+$$;
 
-CREATE OR REPLACE PROCEDURE update_review()
 
-CREATE OR REPLACE PROCEDURE delete_review()
+--CREATE OR REPLACE PROCEDURE update_review(
+	r_review_id INTEGER,
+	r_rating INTEGER,
+	r_review_text TEXT DEFAULT NULL
+)
+LANGUAGE PLPGSQL
+AS $$
+BEGIN
+	UPDATE reviews
+	SET rating = r_rating,
+		review_text = r_review_text,
+		updated_at = CURRENT_TIMESTAMP
+	WHERE review_id = r_review_id;
+END;
+$$;
 
-CREATE OR REPLACE PROCEDURE get_reviews()
+CREATE OR REPLACE PROCEDURE delete_review(
+	r_review_id INTEGER
+)
+LANGUAGE PLPGSQL
+AS $$
+BEGIN
+	DELETE FROM reviews 
+	WHERE review_id = r_review_id;
+END;
+$$;
+
+CREATE OR REPLACE PROCEDURE get_reviews(
+	r_review_id INTEGER
+)
+LANGUAGE PLPGSQL
+AS $$
+BEGIN
+	SELECT * FROM reviews
+	WHERE review_id = r_review_id;
+END;
+$$;
 
 CREATE OR REPLACE PROCEDURE create_comment()
 
-CREATE OR REPLACE PROCEDURE get_comments()
+-- CREATE OR REPLACE PROCEDURE get_comments()
 
-CREATE OR REPLACE PROCEDURE delete_comments()
+-- CREATE OR REPLACE PROCEDURE delete_comments()

@@ -1,6 +1,8 @@
 -- DELETE TABLES (FOR RESETTING SELF-MADE TABLES)
 DROP TABLE IF EXISTS comments CASCADE;
 DROP TABLE IF EXISTS reviews CASCADE;
+DROP PROCEDURE IF EXISTS get_comments(INTEGER);
+DROP PROCEDURE IF EXISTS get_reviews(INTEGER);
 
 -- CREATE REVIEWS TABLE
 CREATE TABLE reviews (
@@ -22,7 +24,8 @@ CREATE TABLE comments (
     member_id INTEGER NOT NULL,
     parent_comment_id INTEGER,
     comment_text TEXT NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	depth INTEGER
 );
 
 -- CREATE REVIEWS FOREIGN KEYS
@@ -93,20 +96,25 @@ CREATE OR REPLACE PROCEDURE delete_review(
 LANGUAGE PLPGSQL
 AS $$
 BEGIN
+	DELETE FROM comments
+	WHERE review_id = r_review_id;
+
 	DELETE FROM reviews 
 	WHERE review_id = r_review_id;
 END;
 $$;
 
-CREATE OR REPLACE PROCEDURE get_reviews(
-	r_review_id INTEGER
+CREATE OR REPLACE FUNCTION get_reviews(
+    r_review_id INTEGER DEFAULT NULL
 )
-LANGUAGE PLPGSQL
+RETURNS SETOF reviews
+LANGUAGE SQL
 AS $$
-BEGIN
-	SELECT * FROM reviews
-	WHERE review_id = r_review_id;
-END;
+    SELECT *
+    FROM reviews
+    WHERE r_review_id IS NULL
+       OR review_id = r_review_id
+    ORDER BY created_at DESC;
 $$;
 
 --CREATE STORED PROCEDURES FOR COMMENTS
@@ -124,17 +132,6 @@ BEGIN
 END;
 $$;
 
-CREATE OR REPLACE PROCEDURE get_comments(
-	c_review_id INTEGER
-)
-LANGUAGE PLPGSQL
-AS $$
-BEGIN
-	SELECT * FROM comments
-	WHERE review_id = c_review_id;
-END;
-$$;
-
 CREATE OR REPLACE PROCEDURE delete_comment(
 	c_comment_id INTEGER
 )
@@ -144,4 +141,64 @@ BEGIN
 	DELETE FROM comments
 	WHERE comment_id = c_comment_id;
 END;
+$$;
+
+CREATE OR REPLACE FUNCTION get_comments(
+    c_review_id INTEGER
+)
+RETURNS TABLE (
+    comment_id INTEGER,
+    review_id INTEGER,
+    member_id INTEGER,
+    parent_comment_id INTEGER,
+    comment_text TEXT,
+    created_at TIMESTAMP,
+    depth INTEGER
+)
+LANGUAGE SQL
+AS $$
+    WITH RECURSIVE comment_tree AS (
+
+        -- Retrieve top-level comments
+        SELECT
+            c.comment_id,
+            c.review_id,
+            c.member_id,
+            c.parent_comment_id,
+            c.comment_text,
+            c.created_at,
+            0 AS depth,
+            ARRAY[c.comment_id] AS comment_path
+        FROM comments c
+        WHERE c.review_id = c_review_id
+          AND c.parent_comment_id IS NULL
+
+        UNION ALL
+
+        -- Retrieve replies to existing comments
+        SELECT
+            child.comment_id,
+            child.review_id,
+            child.member_id,
+            child.parent_comment_id,
+            child.comment_text,
+            child.created_at,
+            parent.depth + 1 AS depth,
+            parent.comment_path || child.comment_id
+        FROM comments child
+        INNER JOIN comment_tree parent
+            ON child.parent_comment_id = parent.comment_id
+        WHERE child.review_id = c_review_id
+    )
+
+    SELECT
+        comment_id,
+        review_id,
+        member_id,
+        parent_comment_id,
+        comment_text,
+        created_at,
+        depth
+    FROM comment_tree
+    ORDER BY comment_path;
 $$;

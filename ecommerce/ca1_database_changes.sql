@@ -55,7 +55,7 @@ FOREIGN KEY (parent_comment_id)
 REFERENCES comments(comment_id)
 ON DELETE CASCADE;
 
---CREATE STORED PROCEDURES
+--CREATE STORED PROCEDURES FOR REVIEWS
 CREATE OR REPLACE PROCEDURE create_review(
     r_member_id INTEGER,
     r_product_id INTEGER,
@@ -71,7 +71,7 @@ END;
 $$;
 
 
---CREATE OR REPLACE PROCEDURE update_review(
+CREATE OR REPLACE PROCEDURE update_review(
 	r_review_id INTEGER,
 	r_rating INTEGER,
 	r_review_text TEXT DEFAULT NULL
@@ -109,8 +109,39 @@ BEGIN
 END;
 $$;
 
-CREATE OR REPLACE PROCEDURE create_comment()
+--CREATE STORED PROCEDURES FOR COMMENTS
+CREATE OR REPLACE PROCEDURE create_comment(
+    c_review_id INTEGER,
+    c_member_id INTEGER,
+    c_comment_text TEXT,
+    c_parent_comment_id INTEGER DEFAULT NULL	
+)
+LANGUAGE PLPGSQL
+AS $$
+BEGIN
+	INSERT INTO comments(review_id,member_id,parent_comment_id,comment_text)
+	VALUES (c_review_id,c_member_id,c_parent_comment_id,c_comment_text);
+END;
+$$;
 
--- CREATE OR REPLACE PROCEDURE get_comments()
+CREATE OR REPLACE PROCEDURE get_comments(
+	c_review_id INTEGER
+)
+LANGUAGE PLPGSQL
+AS $$
+BEGIN
+	SELECT * FROM comments
+	WHERE review_id = c_review_id;
+END;
+$$;
 
--- CREATE OR REPLACE PROCEDURE delete_comments()
+CREATE OR REPLACE PROCEDURE delete_comment(
+	c_comment_id INTEGER
+)
+LANGUAGE PLPGSQL
+AS $$
+BEGIN
+	DELETE FROM comments
+	WHERE comment_id = c_comment_id;
+END;
+$$;

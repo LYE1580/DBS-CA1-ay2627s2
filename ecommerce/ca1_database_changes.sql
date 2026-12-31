@@ -75,10 +75,10 @@ AS $$
 BEGIN
 	IF(r_member_id IS NULL OR r_product_id IS NULL OR r_rating IS NULL)
 	THEN
-		RAISE EXCEPTION 'Review is incomplete'
+		RAISE EXCEPTION 'Review information is incomplete';
 	ELSIF NOT EXISTS(SELECT 1 FROM product WHERE id = r_product_id)
 	THEN
-		RAISE EXCEPTION 'Product does not exist'
+		RAISE EXCEPTION 'Product does not exist';
 	END IF;
 	
 	IF NOT EXISTS (
@@ -109,7 +109,8 @@ AS $$
 BEGIN
 	IF(r_review_id IS NULL OR r_rating IS NULL OR r_member_id IS NULL)
 	THEN
-		RAISE
+		RAISE EXCEPTION 'Review information is incomplete';
+	END IF;
 
 	IF NOT EXISTS(
 		SELECT 1 

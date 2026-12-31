@@ -10,8 +10,8 @@ module.exports.createReview = function createReview(memberId,productId,rating,re
     });
 }
 
-module.exports.updateReview = function updateReview(memberId,productId,rating,reviewText) {
-    return query('CALL update_review($1, $2, $3, $4)', [memberId,productId,rating,reviewText])
+module.exports.updateReview = function updateReview(memberId,reviewId,rating,reviewText) {
+    return query('CALL update_review($1, $2, $3, $4)', [memberId,reviewId,rating,reviewText])
     .then(function (result) {
     console.log('Review updated successfully');
     })
@@ -21,7 +21,7 @@ module.exports.updateReview = function updateReview(memberId,productId,rating,re
 };
 
 module.exports.deleteReview = function deleteReview(memberId,reviewId) {
-    return query('CALL delete_review($1, $2, $3, $4)', [memberId,reviewId])
+    return query('CALL delete_review($1, $2)', [memberId,reviewId])
     .then(function (result) {
     console.log('Review deleted successfully');
     })

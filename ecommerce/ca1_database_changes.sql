@@ -150,15 +150,14 @@ END;
 $$;
 
 CREATE OR REPLACE FUNCTION get_reviews(
-    r_review_id INTEGER DEFAULT NULL
+    r_member_id INTEGER 
 )
 RETURNS SETOF reviews
 LANGUAGE SQL
 AS $$
     SELECT *
     FROM reviews
-    WHERE r_review_id IS NULL
-       OR review_id = r_review_id
+    WHERE member_id = r_member_id
     ORDER BY created_at DESC;
 $$;
 

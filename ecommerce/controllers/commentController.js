@@ -3,7 +3,7 @@ const commentModel = require("../models/commentModel");
 
 module.exports.createComment = function (req, res) {
     const reviewId = req.param.reviewId
-    const memberId = req.body.memberId
+    const memberId = req.user.memberId
     const commentText = req.body.commentText
     const parentCommentId = req.body.parentCommentId
 
@@ -40,7 +40,7 @@ module.exports.getComments = function (req, res) {
 
 module.exports.deleteComments = function (req,res) {
     const reviewId = req.param.commentId
-    const memberId = req.body.memberId
+    const memberId = req.user.memberId
 
     return commentModel
         .deleteComment(reviewId,memberId)

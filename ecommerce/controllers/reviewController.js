@@ -2,7 +2,7 @@ const { EMPTY_RESULT_ERROR, UNIQUE_VIOLATION_ERROR, DUPLICATE_TABLE_ERROR } = re
 const reviewModel = require("../models/reviewModel");
 
 module.exports.createReview = function (req,res) {
-    const memberId = req.body.memberId
+    const memberId = req.user.memberId
     const productId = req.param.productId
     const rating  = req.body.rating
     const reviewText = req.body.reviewText
@@ -42,7 +42,7 @@ module.exports.updateReview = function (req,res) {
 }
 
 module.exports.deleteReview = function (req,res) {
-    const memberId = req.body.memberId
+    const memberId = req.user.memberId
     const reviewId = req.param.reviewId
 
     return reviewModel
@@ -60,7 +60,7 @@ module.exports.deleteReview = function (req,res) {
 }
 
 module.exports.getComments = function (req, res) {
-    const memberId = req.param.memberId
+    const memberId = req.user.memberId
 
     return reviewModel
         .getReviews(memberId)
@@ -75,4 +75,3 @@ module.exports.getComments = function (req, res) {
             return res.status(500).json({ error: error.message })
         })
 }
-

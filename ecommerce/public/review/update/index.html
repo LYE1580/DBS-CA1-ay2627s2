@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update Review | HydroMax Shop</title><link rel="stylesheet" href="../review.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../product/retrieve/index.html">💧 HydroMax Shop</a>
+  <nav class="nav">
+    <a href="../product/retrieve/index.html">Products</a>
+    <a class="active" href="retrieve/all.html">My Reviews</a>
+    <a href="create.html">Write a Review</a>
+    <a class="logout" href="../auth/login/index.html">Logout</a>
+  </nav>
+</header>
+<section class="hero"><h1>Update Your Review</h1><p>Make changes to your feedback.</p></section>
+<main class="container">
+  <section class="panel">
+    <h2 class="section-heading">Edit review</h2>
+    <p class="subheading">Update your rating or review text below.</p>
+    <div class="product-strip"><div class="product-icon">🧴</div><div><h3>HydroMax Classic 500ml</h3><p>Review ID: [reviewId]</p></div></div>
+    <div class="notice">You can only update a review that belongs to your account.</div>
+    <!-- Load the selected review first, then connect this form to PUT /api/review/:reviewId. -->
+    <form id="updateReviewForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="rating">Your rating</label>
+          <select id="rating" name="rating" required>
+            <option value="5">★★★★★ — Excellent</option><option value="4" selected>★★★★☆ — Very good</option>
+            <option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Fair</option><option value="1">★☆☆☆☆ — Poor</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="reviewText">Your review</label>
+          <textarea id="reviewText" name="reviewText" required maxlength="2000">Good insulation and a convenient size. The lid could be easier to open.</textarea>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">Save Changes</button>
+        <a class="btn secondary" href="retrieve/all.html">Cancel</a>
+      </div>
+    </form>
+  </section>
+</main>
+<footer class="footer">© 2027 HydroMax Shop</footer>
+</body></html>

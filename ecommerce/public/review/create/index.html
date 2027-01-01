@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Write a Review | HydroMax Shop</title><link rel="stylesheet" href="../review.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../product/retrieve/index.html">💧 HydroMax Shop</a>
+  <nav class="nav">
+    <a href="../product/retrieve/index.html">Products</a>
+    <a href="retrieve/all.html">My Reviews</a>
+    <a class="active" href="create.html">Write a Review</a>
+    <a class="logout" href="../auth/login/index.html">Logout</a>
+  </nav>
+</header>
+<section class="hero"><h1>Write a Review</h1><p>Share your experience with a HydroMax product.</p></section>
+<main class="container">
+  <section class="panel">
+    <h2 class="section-heading">Review details</h2>
+    <p class="subheading">Tell other customers what you think about your purchase.</p>
+    <div class="product-strip">
+      <div class="product-icon">🧴</div>
+      <div><h3>HydroMax Classic 500ml</h3><p>Premium stainless steel bottle · Product ID: [productId]</p></div>
+    </div>
+    <!-- Connect this form to POST /api/review/:productId. Populate the product ID dynamically. -->
+    <form id="createReviewForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="rating">Your rating</label>
+          <select id="rating" name="rating" required>
+            <option value="">Select a rating</option><option value="5">★★★★★ — Excellent</option>
+            <option value="4">★★★★☆ — Very good</option><option value="3">★★★☆☆ — Good</option>
+            <option value="2">★★☆☆☆ — Fair</option><option value="1">★☆☆☆☆ — Poor</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="reviewTitle">Review title (optional)</label>
+          <input id="reviewTitle" name="reviewTitle" type="text" placeholder="Summarise your experience">
+        </div>
+        <div class="field full">
+          <label for="reviewText">Your review</label>
+          <textarea id="reviewText" name="reviewText" required maxlength="2000" placeholder="What did you like or dislike about this product?"></textarea>
+          <span class="hint">Please keep your review helpful and respectful.</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">✍️ Submit Review</button>
+        <a class="btn secondary" href="retrieve/all.html">Cancel</a>
+      </div>
+    </form>
+  </section>
+</main>
+<footer class="footer">© 2027 HydroMax Shop</footer>
+</body></html>

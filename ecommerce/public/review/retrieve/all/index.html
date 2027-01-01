@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Reviews | HydroMax Shop</title><link rel="stylesheet" href="../../review.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../product/retrieve/index.html">💧 HydroMax Shop</a>
+  <nav class="nav">
+    <a href="../../product/retrieve/index.html">Products</a>
+    <a class="active" href="all.html">My Reviews</a>
+    <a href="../create.html">Write a Review</a>
+    <a class="logout" href="../../auth/login/index.html">Logout</a>
+  </nav>
+</header>
+<section class="hero"><h1>My Reviews</h1><p>View and manage the reviews you have written.</p></section>
+<main class="container">
+  <section class="panel">
+    <h2 class="section-heading">Your submitted reviews</h2>
+    <p class="subheading">Your reviews help other customers make informed decisions.</p>
+    <!-- Replace sample card with rows returned by GET /api/review/. -->
+    <div class="review-list" id="reviewList">
+      <article class="review-card">
+        <div class="review-top"><div><h3>HydroMax Classic 500ml</h3><div class="review-meta">Reviewed on [date] · Review ID: [reviewId]</div></div><div class="rating" aria-label="5 out of 5 stars">★★★★★</div></div>
+        <p>Great bottle for everyday use. It is lightweight, easy to clean and keeps my water cool.</p>
+        <div class="review-actions"><a href="../update.html?reviewId=[reviewId]">Edit review</a><a href="../delete.html?reviewId=[reviewId]">Delete review</a></div>
+      </article>
+      <article class="review-card">
+        <div class="review-top"><div><h3>HydroMax Insulated 750ml</h3><div class="review-meta">Reviewed on [date] · Review ID: [reviewId]</div></div><div class="rating" aria-label="4 out of 5 stars">★★★★☆</div></div>
+        <p>Good insulation and a convenient size. The lid could be easier to open.</p>
+        <div class="review-actions"><a href="../update.html?reviewId=[reviewId]">Edit review</a><a href="../delete.html?reviewId=[reviewId]">Delete review</a></div>
+      </article>
+    </div>
+    <div class="actions"><a class="btn" href="../create.html">＋ Write a Review</a></div>
+  </section>
+</main>
+<footer class="footer">© 2027 HydroMax Shop</footer>
+</body></html>

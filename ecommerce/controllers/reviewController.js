@@ -59,7 +59,7 @@ module.exports.deleteReview = function (req,res) {
         })
 }
 
-module.exports.getComments = function (req, res) {
+module.exports.getReviews = function (req, res) {
     const memberId = req.user.memberId
 
     return reviewModel

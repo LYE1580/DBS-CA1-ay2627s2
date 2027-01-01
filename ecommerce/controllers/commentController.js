@@ -38,7 +38,7 @@ module.exports.getComments = function (req, res) {
         })
 }
 
-module.exports.deleteComments = function (req,res) {
+module.exports.deleteComment = function (req,res) {
     const reviewId = req.param.commentId
     const memberId = req.user.memberId
 

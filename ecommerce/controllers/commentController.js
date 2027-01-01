@@ -2,8 +2,8 @@ const { EMPTY_RESULT_ERROR, UNIQUE_VIOLATION_ERROR, DUPLICATE_TABLE_ERROR } = re
 const commentModel = require("../models/commentModel");
 
 module.exports.createComment = function (req, res) {
-    const reviewId = req.param.reviewId
-    const memberId = req.user.memberId
+    const reviewId = req.params.reviewId
+    const memberId = req.user.id
     const commentText = req.body.commentText
     const parentCommentId = req.body.parentCommentId
 
@@ -22,7 +22,7 @@ module.exports.createComment = function (req, res) {
 }
 
 module.exports.getComments = function (req, res) {
-    const reviewId = req.param.reviewId
+    const reviewId = req.params.reviewId
 
     return commentModel
         .getComments(reviewId)
@@ -39,8 +39,8 @@ module.exports.getComments = function (req, res) {
 }
 
 module.exports.deleteComment = function (req,res) {
-    const reviewId = req.param.commentId
-    const memberId = req.user.memberId
+    const reviewId = req.params.commentId
+    const memberId = req.user.id
 
     return commentModel
         .deleteComment(reviewId,memberId)
